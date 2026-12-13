@@ -1,0 +1,413 @@
+{
+  "meta": {
+    "title": "商业保险直赔一站式结算",
+    "subtitle": "智能质检 · 自动理算 · 可解释理赔",
+    "track": "医疗卫生赛道",
+    "team": "微光算海",
+    "version": "v1.0",
+    "date": "2026-11-21",
+    "records_total": 39510,
+    "records_valid": 37769,
+    "records_isolated": 4952
+  },
+  "kpis": {
+    "valid_rate": 0.9559,
+    "completeness": 0.9598,
+    "annotation_accuracy": 1.0,
+    "rules_count": 22,
+    "test_cases": 14,
+    "test_pass": 14
+  },
+  "tables": [
+    {
+      "name": "就诊记录",
+      "total": 2422,
+      "isolated": 0,
+      "stored": 2422,
+      "invalid": 1,
+      "valid": 2421,
+      "rate": 0.9996,
+      "issue": "就诊日期缺失 1 条"
+    },
+    {
+      "name": "诊断信息",
+      "total": 2399,
+      "isolated": 0,
+      "stored": 2399,
+      "invalid": 44,
+      "valid": 2355,
+      "rate": 0.9817,
+      "issue": "疾病名称填成科室名 44 条"
+    },
+    {
+      "name": "费用汇总",
+      "total": 1768,
+      "isolated": 0,
+      "stored": 1768,
+      "invalid": 0,
+      "valid": 1768,
+      "rate": 1.0,
+      "issue": ""
+    },
+    {
+      "name": "费用明细",
+      "total": 27476,
+      "isolated": 4952,
+      "stored": 22524,
+      "invalid": 12,
+      "valid": 22512,
+      "rate": 0.9995,
+      "issue": "金额缺失 12 条"
+    },
+    {
+      "name": "检查报告",
+      "total": 1786,
+      "isolated": 0,
+      "stored": 1786,
+      "invalid": 0,
+      "valid": 1786,
+      "rate": 1.0,
+      "issue": ""
+    },
+    {
+      "name": "检验报告",
+      "total": 1811,
+      "isolated": 0,
+      "stored": 1811,
+      "invalid": 0,
+      "valid": 1811,
+      "rate": 1.0,
+      "issue": ""
+    },
+    {
+      "name": "检验项目明细",
+      "total": 4627,
+      "isolated": 0,
+      "stored": 4627,
+      "invalid": 0,
+      "valid": 4627,
+      "rate": 1.0,
+      "issue": ""
+    },
+    {
+      "name": "手术记录",
+      "total": 1687,
+      "isolated": 0,
+      "stored": 1687,
+      "invalid": 1684,
+      "valid": 3,
+      "rate": 0.0018,
+      "issue": "手术名称只写到科室（如“内科手术”） 1684 条"
+    },
+    {
+      "name": "电子病历",
+      "total": 238,
+      "isolated": 0,
+      "stored": 238,
+      "invalid": 0,
+      "valid": 238,
+      "rate": 1.0,
+      "issue": ""
+    },
+    {
+      "name": "入院记录",
+      "total": 244,
+      "isolated": 0,
+      "stored": 244,
+      "invalid": 0,
+      "valid": 244,
+      "rate": 1.0,
+      "issue": ""
+    },
+    {
+      "name": "保险公司险种",
+      "total": 4,
+      "isolated": 0,
+      "stored": 4,
+      "invalid": 0,
+      "valid": 4,
+      "rate": 1.0,
+      "issue": ""
+    }
+  ],
+  "anomalies": [
+    {
+      "type": "重复记录（隔离）",
+      "count": 4952,
+      "rule": "清洗-隔离",
+      "conclusion": "隔离不参与统计"
+    },
+    {
+      "type": "缺保单/险种信息",
+      "count": 2419,
+      "rule": "R-03",
+      "conclusion": "待补资料"
+    },
+    {
+      "type": "负金额退费/冲红",
+      "count": 2401,
+      "rule": "R-02",
+      "conclusion": "转人工复核"
+    },
+    {
+      "type": "手术名称缺失(仅科室)",
+      "count": 1684,
+      "rule": "质检",
+      "conclusion": "标注为0"
+    },
+    {
+      "type": "物理/中医理疗(除外)",
+      "count": 335,
+      "rule": "R-08",
+      "conclusion": "部分赔付(剔除)"
+    },
+    {
+      "type": "中草药费用(不赔)",
+      "count": 183,
+      "rule": "R-07",
+      "conclusion": "拒赔"
+    },
+    {
+      "type": "诊断名称填成科室名",
+      "count": 44,
+      "rule": "质检",
+      "conclusion": "标注为0"
+    },
+    {
+      "type": "费用明细金额缺失",
+      "count": 12,
+      "rule": "质检",
+      "conclusion": "标注为0"
+    }
+  ],
+  "products": [
+    {
+      "code": "10001",
+      "company": "平安健康险",
+      "name": "平安e生保·百万医疗2026旗舰版",
+      "highlights": "分段赔付(1万以下50%/以上100%) · 120种重疾 · 298种特药 · 限额600万"
+    },
+    {
+      "code": "10002",
+      "company": "人保寿险",
+      "name": "金医保3号",
+      "highlights": "1万免赔逐年递减至7千 · 重疾0免赔 · 205种特药不论社保100% · 400万"
+    },
+    {
+      "code": "10003",
+      "company": "太平洋健康险",
+      "name": "蓝医保",
+      "highlights": "0免赔分段(计划30%/50%/80%) · 120种重疾 · 600万 · 保证续保20年"
+    },
+    {
+      "code": "10004",
+      "company": "众安保险",
+      "name": "尊享e生2026",
+      "highlights": "1万共享免赔 · 341种特药 · 300万 · 1年期不保证续保"
+    }
+  ],
+  "conclusion_dist": [
+    {
+      "name": "全额赔付",
+      "value": 2
+    },
+    {
+      "name": "部分赔付",
+      "value": 6
+    },
+    {
+      "name": "拒赔",
+      "value": 3
+    },
+    {
+      "name": "待授权",
+      "value": 1
+    },
+    {
+      "name": "待补资料",
+      "value": 1
+    },
+    {
+      "name": "转人工复核",
+      "value": 1
+    }
+  ],
+  "amount_dist": [
+    {
+      "name": "平安e生保·百万医疗2026旗舰版",
+      "value": 15000.0
+    },
+    {
+      "name": "人保·金医保3号",
+      "value": 80000.0
+    },
+    {
+      "name": "太平洋健康险·蓝医保",
+      "value": 63000.0
+    },
+    {
+      "name": "众安保险·尊享e生2026",
+      "value": 0.0
+    },
+    {
+      "name": "全险种通用",
+      "value": 10000.0
+    }
+  ],
+  "cases": [
+    {
+      "id": "SYN_001",
+      "code": "10001",
+      "product": "平安e生保·百万医疗2026旗舰版",
+      "amount": 30000,
+      "mi": 10000,
+      "conclusion": "部分赔付",
+      "payout": 15000.0,
+      "rule": "R-10",
+      "reason": "P02-按免赔/分段或限额赔付"
+    },
+    {
+      "id": "SYN_002",
+      "code": "10001",
+      "product": "平安e生保·百万医疗2026旗舰版",
+      "amount": 1200,
+      "mi": 0,
+      "conclusion": "拒赔",
+      "payout": 0.0,
+      "rule": "R-07",
+      "reason": "E08-中草药不赔"
+    },
+    {
+      "id": "SYN_003",
+      "code": "10002",
+      "product": "人保·金医保3号",
+      "amount": 25000,
+      "mi": 5000,
+      "conclusion": "部分赔付",
+      "payout": 10000.0,
+      "rule": "R-13",
+      "reason": "P02-按免赔/分段或限额赔付"
+    },
+    {
+      "id": "SYN_004",
+      "code": "10002",
+      "product": "人保·金医保3号",
+      "amount": 25000,
+      "mi": 0,
+      "conclusion": "部分赔付",
+      "payout": 9000.0,
+      "rule": "R-13",
+      "reason": "P02-按免赔/分段或限额赔付"
+    },
+    {
+      "id": "SYN_005",
+      "code": "10002",
+      "product": "人保·金医保3号",
+      "amount": 25000,
+      "mi": 5000,
+      "conclusion": "部分赔付",
+      "payout": 13000.0,
+      "rule": "R-13",
+      "reason": "P02-按免赔/分段或限额赔付"
+    },
+    {
+      "id": "SYN_006",
+      "code": "10002",
+      "product": "人保·金医保3号",
+      "amount": 48000,
+      "mi": 0,
+      "conclusion": "全额赔付",
+      "payout": 48000.0,
+      "rule": "R-14",
+      "reason": "P03-符合条件全额赔付"
+    },
+    {
+      "id": "SYN_007",
+      "code": "10003",
+      "product": "太平洋健康险·蓝医保",
+      "amount": 85000,
+      "mi": 35000,
+      "conclusion": "全额赔付",
+      "payout": 50000.0,
+      "rule": "R-15",
+      "reason": "P03-符合条件全额赔付"
+    },
+    {
+      "id": "SYN_008",
+      "code": "10003",
+      "product": "太平洋健康险·蓝医保",
+      "amount": 30000,
+      "mi": 10000,
+      "conclusion": "部分赔付",
+      "payout": 13000.0,
+      "rule": "R-16",
+      "reason": "P02-按免赔/分段或限额赔付"
+    },
+    {
+      "id": "SYN_009",
+      "code": "10004",
+      "product": "众安保险·尊享e生2026",
+      "amount": 15000,
+      "mi": 0,
+      "conclusion": "拒赔",
+      "payout": 0.0,
+      "rule": "R-04",
+      "reason": "E04-保单已失效"
+    },
+    {
+      "id": "SYN_010",
+      "code": "通用",
+      "product": "全险种通用",
+      "amount": 12000,
+      "mi": 0,
+      "conclusion": "拒赔",
+      "payout": 0.0,
+      "rule": "R-04",
+      "reason": "E05-等待期内出险"
+    },
+    {
+      "id": "SYN_011",
+      "code": "通用",
+      "product": "全险种通用",
+      "amount": 8000,
+      "mi": 2000,
+      "conclusion": "待授权",
+      "payout": 0.0,
+      "rule": "R-05",
+      "reason": "E06-缺直赔授权"
+    },
+    {
+      "id": "SYN_012",
+      "code": "通用",
+      "product": "全险种通用",
+      "amount": 8000,
+      "mi": 2000,
+      "conclusion": "待补资料",
+      "payout": 0.0,
+      "rule": "R-05",
+      "reason": "E07-单证不齐全"
+    },
+    {
+      "id": "SYN_013",
+      "code": "通用",
+      "product": "全险种通用",
+      "amount": -320.5,
+      "mi": 0,
+      "conclusion": "转人工复核",
+      "payout": 0.0,
+      "rule": "R-02",
+      "reason": "E02-负金额退费"
+    },
+    {
+      "id": "SYN_014",
+      "code": "通用",
+      "product": "全险种通用",
+      "amount": 10123.455,
+      "mi": 0,
+      "conclusion": "部分赔付",
+      "payout": 10000.0,
+      "rule": "R-20",
+      "reason": "P02-按免赔/分段或限额赔付"
+    }
+  ]
+}

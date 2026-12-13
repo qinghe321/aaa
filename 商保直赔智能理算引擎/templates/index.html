@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商保直赔智能质检与理算平台</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">保</div>
+    <div>
+      <h1 id="meta-title">商业保险直赔一站式结算</h1>
+      <p id="meta-subtitle">智能质检 · 自动理算 · 可解释理赔</p>
+    </div>
+  </div>
+  <div class="meta-tags">
+    <span class="tag">医疗卫生赛道</span>
+    <span class="tag">团队：微光算海</span>
+    <span class="tag">v1.0</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="overview">流程总览</button>
+  <button class="tab" data-tab="quality">数据质检</button>
+  <button class="tab" data-tab="anomaly">异常识别</button>
+  <button class="tab" data-tab="adjudicate">理赔试算</button>
+  <button class="tab" data-tab="report">风险报表</button>
+</nav>
+
+<main>
+
+  <!-- ============ 流程总览 ============ -->
+  <section id="tab-overview" class="panel active">
+    <div class="kpi-grid" id="kpi-grid"></div>
+
+    <div class="card">
+      <h2>系统处理流程</h2>
+      <p class="hint">「原始数据 → 清洗 → 标注 → 模型运算 → 输出结果」全流程自动化</p>
+      <div class="pipeline" id="pipeline"></div>
+    </div>
+
+    <div class="card">
+      <h2>覆盖 4 款主流百万医疗险</h2>
+      <div class="product-grid" id="product-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ 数据质检 ============ -->
+  <section id="tab-quality" class="panel">
+    <div class="card">
+      <h2>各业务表质检结果</h2>
+      <p class="hint">有效数据率 = 可用行数 ÷ 总行数；重复记录已隔离，不参与统计</p>
+      <div class="table-wrap">
+        <table class="data-table" id="quality-table">
+          <thead>
+            <tr><th>业务表</th><th>总行数</th><th>隔离</th><th>入库</th><th>标注0</th><th>可用</th><th>有效数据率</th><th>主要问题</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>各表有效数据率</h2>
+      <div id="chart-quality" class="bar-chart"></div>
+    </div>
+  </section>
+
+  <!-- ============ 异常识别 ============ -->
+  <section id="tab-anomaly" class="panel">
+    <div class="card">
+      <h2>自动识别的异常类型</h2>
+      <p class="hint">系统自动校验并拦截/标记异常数据，映射到对应规则与结论</p>
+      <div class="anomaly-grid" id="anomaly-grid"></div>
+    </div>
+    <div class="card">
+      <h2>异常分布</h2>
+      <div id="chart-anomaly" class="bar-chart"></div>
+    </div>
+  </section>
+
+  <!-- ============ 理赔试算 ============ -->
+  <section id="tab-adjudicate" class="panel">
+    <div class="split">
+      <div class="card">
+        <h2>录入理赔要素</h2>
+        <form id="claim-form" class="form">
+          <label>险种产品
+            <select id="f-code">
+              <option value="10001">10001 平安e生保·百万医疗2026旗舰版</option>
+              <option value="10002">10002 人保·金医保3号</option>
+              <option value="10003">10003 太平洋健康险·蓝医保</option>
+              <option value="10004">10004 众安保险·尊享e生2026</option>
+              <option value="通用">通用（全险种通用规则）</option>
+            </select>
+          </label>
+          <div class="row2">
+            <label>医疗总费用（元）
+              <input type="number" id="f-amount" step="0.01" value="30000">
+            </label>
+            <label>医保统筹（元）
+              <input type="number" id="f-mi" step="0.01" value="10000">
+            </label>
+          </div>
+          <label>社保身份
+            <select id="f-social">
+              <option value="settled">经社保已结算（100%）</option>
+              <option value="self_pay">自费 / 无社保（60%）</option>
+            </select>
+          </label>
+
+          <div class="scenario-group">
+            <span class="group-label">场景标记</span>
+            <label class="chk"><input type="checkbox" value="critical"> 重疾</label>
+            <label class="chk"><input type="checkbox" value="external_drug"> 院外特药</label>
+            <label class="chk"><input type="checkbox" value="herbal"> 中草药</label>
+            <label class="chk"><input type="checkbox" value="physio"> 物理/中医理疗</label>
+            <label class="chk"><input type="checkbox" value="invalid"> 保单失效</label>
+            <label class="chk"><input type="checkbox" value="waiting"> 等待期</label>
+            <label class="chk"><input type="checkbox" value="no_auth"> 缺直赔授权</label>
+            <label class="chk"><input type="checkbox" value="no_docs"> 单证不齐全</label>
+          </div>
+
+          <div class="row2">
+            <label id="physio-field" class="hidden">理疗金额（元）
+              <input type="number" id="f-physio" step="0.01" value="3000">
+            </label>
+            <label id="plan-field" class="hidden">蓝医保计划档位
+              <select id="f-plan">
+                <option value="1">计划一（1万以下 30%）</option>
+                <option value="2">计划二（1万以下 50%）</option>
+                <option value="3">计划三（1万以下 80%）</option>
+              </select>
+            </label>
+            <label id="noclaim-field" class="hidden">连续无理赔年数
+              <input type="number" id="f-noclaim" min="0" value="0">
+            </label>
+          </div>
+
+          <label>年度剩余保额（元，留空=不限额）
+            <input type="number" id="f-limit" step="0.01" placeholder="例如 10000">
+          </label>
+
+          <button type="submit" class="btn-primary">开始试算</button>
+        </form>
+      </div>
+
+      <div class="card result-card">
+        <h2>理算结果</h2>
+        <div id="result-empty" class="result-empty">填写左侧要素后点击「开始试算」</div>
+        <div id="result-box" class="hidden">
+          <div class="result-head">
+            <span class="badge" id="r-conclusion">—</span>
+            <div class="amount"><span id="r-payout">0.00</span><small>元</small></div>
+          </div>
+          <div class="result-meta">
+            <div><span class="k">命中规则</span><span class="v" id="r-rule">—</span></div>
+            <div><span class="k">原因码</span><span class="v" id="r-reason">—</span></div>
+          </div>
+          <div class="result-trace">
+            <div class="k">可解释过程</div>
+            <ol id="r-trace"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>14 个合成测试案例（已全部跑通）</h2>
+        <a class="link-btn" href="/api/sample_csv" download>下载批量试算样例 CSV</a>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="case-table">
+          <thead>
+            <tr><th>案例</th><th>险种</th><th>医疗总费用</th><th>医保统筹</th><th>结论</th><th>赔付金额</th><th>命中规则</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>批量试算（上传费用表 → 自动校验 → 输出理赔结果）</h2>
+      <p class="hint">CSV 列：就诊号,险种代码,医疗总费用,医保统筹,社保身份,场景,计划档位,无理赔年数,理疗金额</p>
+      <div class="upload-row">
+        <input type="file" id="batch-file" accept=".csv">
+        <button id="batch-run" class="btn-primary">上传并试算</button>
+      </div>
+      <div id="batch-result" class="hidden">
+        <div class="batch-stats" id="batch-stats"></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>就诊号</th><th>险种</th><th>医疗总费用</th><th>结论</th><th>赔付金额</th><th>命中规则</th></tr></thead>
+            <tbody id="batch-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 风险报表 ============ -->
+  <section id="tab-report" class="panel">
+    <div class="split">
+      <div class="card">
+        <h2>测试案例结论分布</h2>
+        <div class="donut-wrap">
+          <div id="chart-conclusion" class="donut"></div>
+          <ul id="conclusion-legend" class="legend"></ul>
+        </div>
+      </div>
+      <div class="card">
+        <h2>试算赔付金额（按险种）</h2>
+        <div id="chart-amount" class="bar-chart"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>核心质量指标</h2>
+      <div class="kpi-grid" id="report-kpi"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>商保直赔智能质检与理算平台 · 数据为脱敏/合成数据 · 规则 R-01~R-20（22 条）</span>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
